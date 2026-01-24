@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Riwayat Prediksi</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="logo">Prediksi Obesitas</div>
+  <ul>
+    <li><a href="/">Home</a></li>
+    <li><a href="/riwayat">Prediksi</a></li>
+    <li>Riwayat</li>
+  </ul>
+  <button id="themeToggle" class="theme-toggle">🌙</button>
+</nav>
+
+<section class="hero">
+  <div class="hero-content">
+    <h1>Riwayat Prediksi</h1>
+    <p class="desc">Lihat hasil prediksi sebelumnya untuk melacak perubahan risiko obesitas Anda.</p>
+
+    <!-- Toggle Button -->
+    <div class="toggle-source" style="margin-bottom: 20px;">
+      <button id="btnLocal" class="btn-toggle active">📱 Local Storage</button>
+      <button id="btnCloud" class="btn-toggle">☁️ Firebase Cloud</button>
+    </div>
+
+    <div class="fieldset fade-in" id="riwayatContainer">
+      <div class="fieldset-title">Riwayat Prediksi</div>
+      <div id="loadingIndicator" style="display: none; text-align: center; padding: 20px;">
+        <p>⏳ Memuat data dari Firebase...</p>
+      </div>
+      <div id="riwayatList"></div>
+      <button id="clearHistory" class="btn-diagnosa" style="display: none;">Hapus Semua Riwayat</button>
+    </div>
+
+    <a href="/" class="btn-diagnosa">Kembali ke Home</a>
+  </div>
+</section>
+
+<style>
+.toggle-source {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+.btn-toggle {
+  padding: 10px 20px;
+  border: 2px solid #4CAF50;
+  background: transparent;
+  color: #4CAF50;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+.btn-toggle.active {
+  background: #4CAF50;
+  color: white;
+}
+.btn-toggle:hover {
+  background: #45a049;
+  color: white;
+}
+.dark-mode .btn-toggle {
+  border-color: #66bb6a;
+  color: #66bb6a;
+}
+.dark-mode .btn-toggle.active {
+  background: #66bb6a;
+  color: #1a1a2e;
+}
+</style>
+
+<script>
+let currentSource = 'local'; // 'local' or 'cloud'
+
+document.addEventListener("DOMContentLoaded", function () {
+  loadLocalData();
+  
+  // Toggle buttons
+  document.getElementById("btnLocal").addEventListener("click", function() {
+    currentSource = 'local';
+    updateToggleButtons();
+    loadLocalData();
+  });
+  
+  document.getElementById("btnCloud").addEventListener("click", function() {
+    currentSource = 'cloud';
+    updateToggleButtons();
+    loadCloudData();
+  });
+});
+
+function updateToggleButtons() {
+  document.getElementById("btnLocal").classList.toggle("active", currentSource === 'local');
+  document.getElementById("btnCloud").classList.toggle("active", currentSource === 'cloud');
+}
+
+function loadLocalData() {
+  const riwayat = JSON.parse(localStorage.getItem("predictionHistory")) || [];
+  const container = document.getElementById("riwayatList");
+  const clearBtn = document.getElementById("clearHistory");
+  document.getElementById("loadingIndicator").style.display = "none";
+
+  container.innerHTML = "";
+
+  if (riwayat.length === 0) {
+    container.innerHTML = "<p>Tidak ada riwayat prediksi di Local Storage.</p>";
+    clearBtn.style.display = "none";
+  } else {
+    clearBtn.style.display = "block";
+    renderTable(riwayat, 'local');
+  }
+
+  clearBtn.onclick = function () {
+    if (confirm("Apakah Anda yakin ingin menghapus semua riwayat lokal?")) {
+      localStorage.removeItem("predictionHistory");
+      location.reload();
+    }
+  };
+}
+
+async function loadCloudData() {
+  const container = document.getElementById("riwayatList");
+  const clearBtn = document.getElementById("clearHistory");
+  const loading = document.getElementById("loadingIndicator");
+  
+  container.innerHTML = "";
+  clearBtn.style.display = "none";
+  loading.style.display = "block";
+
+  try {
+    const response = await fetch("/api/riwayat");
+    const result = await response.json();
+    
+    loading.style.display = "none";
+
+    if (result.success && result.data.length > 0) {
+      renderTable(result.data, 'cloud');
+    } else {
+      container.innerHTML = "<p>Tidak ada riwayat prediksi di Firebase Cloud.</p>";
+    }
+  } catch (error) {
+    loading.style.display = "none";
+    container.innerHTML = `<p style="color: red;">❌ Gagal memuat data: ${error.message}</p>`;
+  }
+}
+
+function renderTable(data, source) {
+  const container = document.getElementById("riwayatList");
+  
+  const table = document.createElement("table");
+  table.style.width = "100%";
+  table.style.borderCollapse = "collapse";
+  table.innerHTML = `
+    <thead>
+      <tr>
+        <th style="border: 1px solid #ddd; padding: 8px;">Tanggal</th>
+        <th style="border: 1px solid #ddd; padding: 8px;">Usia</th>
+        <th style="border: 1px solid #ddd; padding: 8px;">Gender</th>
+        <th style="border: 1px solid #ddd; padding: 8px;">Berat (kg)</th>
+        <th style="border: 1px solid #ddd; padding: 8px;">Tinggi (cm)</th>
+        <th style="border: 1px solid #ddd; padding: 8px;">Hasil</th>
+      </tr>
+    </thead>
+    <tbody id="tableBody"></tbody>
+  `;
+  container.appendChild(table);
+  const tbody = document.getElementById("tableBody");
+
+  data.forEach(entry => {
+    const row = document.createElement("tr");
+    
+    if (source === 'local') {
+      row.innerHTML = `
+        <td style="border: 1px solid #ddd; padding: 8px;">${entry.date}</td>
+        <td style="border: 1px solid #ddd; padding: 8px;">${entry.usia}</td>
+        <td style="border: 1px solid #ddd; padding: 8px;">${entry.gender}</td>
+        <td style="border: 1px solid #ddd; padding: 8px;">${entry.berat}</td>
+        <td style="border: 1px solid #ddd; padding: 8px;">${entry.tinggi}</td>
+        <td style="border: 1px solid #ddd; padding: 8px;">${entry.hasil}</td>
+      `;
+    } else {
+      // Cloud data dari Firebase
+      const inputData = entry.input_data || {};
+      row.innerHTML = `
+        <td style="border: 1px solid #ddd; padding: 8px;">${entry.timestamp || '-'}</td>
+        <td style="border: 1px solid #ddd; padding: 8px;">${inputData.Age || '-'}</td>
+        <td style="border: 1px solid #ddd; padding: 8px;">${inputData.Gender || '-'}</td>
+        <td style="border: 1px solid #ddd; padding: 8px;">${inputData.Weight || '-'}</td>
+        <td style="border: 1px solid #ddd; padding: 8px;">${inputData.Height ? (inputData.Height * 100).toFixed(0) : '-'}</td>
+        <td style="border: 1px solid #ddd; padding: 8px; font-weight: bold;">${entry.prediction || '-'}</td>
+      `;
+    }
+    tbody.appendChild(row);
+  });
+}
+
+// Dark mode toggle
+document.addEventListener('DOMContentLoaded', function() {
+  const themeToggle = document.getElementById('themeToggle');
+  const body = document.body;
+
+  // Load saved theme
+  if (localStorage.getItem('theme') === 'dark') {
+    body.classList.add('dark-mode');
+    themeToggle.textContent = '☀️';
+  }
+
+  themeToggle.addEventListener('click', function() {
+    body.classList.toggle('dark-mode');
+    const isDark = body.classList.contains('dark-mode');
+    localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    themeToggle.textContent = isDark ? '☀️' : '🌙';
+  });
+});
+</script>
+
+</body>
+</html>

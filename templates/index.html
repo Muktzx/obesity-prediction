@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Prediksi Overweight (Machine Learning)</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="logo">Prediksi Overweight</div>
+    <ul>
+      <li><a href="/">Home</a></li>
+      <li><a href="/riwayat">Prediksi</a></li>
+      <li><a href="/riwayat-prediksi">Riwayat</a></li>
+      <li>Tentang</li>
+    </ul>
+    <button id="themeToggle" class="theme-toggle">🌙</button>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+
+      <p class="subtitle">
+        Sistem prediksi berbasis <b>Machine Learning</b>
+      </p>
+
+      <h1>
+        Prediksi Risiko<br>
+        Kelebihan Berat Badan
+      </h1>
+
+      <p class="desc">
+        Masukkan data tubuh Anda untuk memprediksi tingkat berat badan
+        menggunakan algoritma <b>Naive Bayes</b>.
+      </p>
+
+      <!-- INPUT -->
+      <div class="input-box input-dua">
+
+        <!-- GENDER -->
+        <select id="gender">
+          <option value="">Pilih Jenis Kelamin</option>
+          <option value="Male">Laki-laki</option>
+          <option value="Female">Perempuan</option>
+        </select>
+        <div id="genderError" class="error" style="display: none; color: red; font-size: 12px;">Pilih jenis kelamin.</div>
+
+        <!-- BERAT -->
+        <input type="number" id="berat" placeholder="Berat badan (kg)">
+        <div id="beratError" class="error" style="display: none; color: red; font-size: 12px;">Masukkan berat badan valid (10-300 kg).</div>
+
+        <!-- TINGGI -->
+        <input type="number" id="tinggi" placeholder="Tinggi badan (cm)">
+        <div id="tinggiError" class="error" style="display: none; color: red; font-size: 12px;">Masukkan tinggi badan valid (50-250 cm).</div>
+
+        <!-- BUTTON -->
+        <button onclick="lanjutPrediksi()">Mulai Prediksi →</button>
+      </div>
+
+    </div>
+  </section>
+
+<script>
+function lanjutPrediksi() {
+  const gender = document.getElementById("gender").value;
+  const berat = parseFloat(document.getElementById("berat").value);
+  const tinggi = parseFloat(document.getElementById("tinggi").value);
+
+  // Reset errors
+  document.getElementById("genderError").style.display = "none";
+  document.getElementById("beratError").style.display = "none";
+  document.getElementById("tinggiError").style.display = "none";
+
+  let valid = true;
+
+  if (!gender) {
+    document.getElementById("genderError").style.display = "block";
+    valid = false;
+  }
+  if (!berat || berat < 10 || berat > 300) {
+    document.getElementById("beratError").style.display = "block";
+    valid = false;
+  }
+  if (!tinggi || tinggi < 50 || tinggi > 250) {
+    document.getElementById("tinggiError").style.display = "block";
+    valid = false;
+  }
+
+  if (!valid) return;
+
+  // Simpan data ke localStorage
+  localStorage.setItem("gender", gender);
+  localStorage.setItem("berat", berat);
+  localStorage.setItem("tinggi", tinggi);
+
+  // Lanjut ke halaman input lanjutan / prediksi (route Flask)
+  window.location.href = "/riwayat";
+}
+
+// Dark mode toggle
+document.getElementById("themeToggle").addEventListener("click", function () {
+  document.body.classList.toggle("dark-mode");
+  const isDark = document.body.classList.contains("dark-mode");
+  localStorage.setItem("theme", isDark ? "dark" : "light");
+  this.textContent = isDark ? "☀️" : "🌙";
+});
+
+// Load theme
+if (localStorage.getItem("theme") === "dark") {
+  document.body.classList.add("dark-mode");
+  document.getElementById("themeToggle").textContent = "☀️";
+}
+</script>
+
+</body>
+</html>

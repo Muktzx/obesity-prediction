@@ -1,0 +1,882 @@
+/* ===============================
+   RESET
+================================ */
+* {
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+/* ===============================
+   BODY
+================================ */
+body {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #222;
+  padding-top: 0;
+  overflow-x: hidden;
+}
+
+/* ===============================
+   NAVBAR
+================================ */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: 20px 40px;
+  font-size: 18px;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+  transition: all 0.3s ease;
+}
+
+/* ===============================
+   HERO / WRAPPER FORM
+================================ */
+.hero {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  min-height: 100vh;
+  padding: 120px 20px 40px;
+}
+
+/* ===============================
+   FORM CONTAINER
+   ⬇️ DIPAKSA TURUN
+================================ */
+.hero-content {
+  width: 100%;
+  max-width: 480px;
+  margin-top: 40px; /* 🔥 PENGAMAN TAMBAHAN */
+}
+
+/* ===============================
+   JUDUL
+================================ */
+.hero-content h1 {
+  font-size: 26px;
+  margin-bottom: 10px;
+}
+
+.hero-content p {
+  font-size: 14px;
+  margin-bottom: 26px;
+  color: #555;
+}
+
+/* ===============================
+   CARD / FIELDSET
+================================ */
+.fieldset {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 22px;
+  margin-bottom: 24px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+}
+
+/* ⛔ PASTI AMAN UNTUK BMI (CARD PERTAMA) */
+.fieldset:first-of-type {
+  margin-top: 30px;
+}
+
+/* ===============================
+   JUDUL FIELDSET
+================================ */
+.fieldset strong {
+  display: block;
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+/* ===============================
+   INPUT TEXT/NUMBER
+================================ */
+.fieldset input[type="number"] {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 14px;
+  margin-bottom: 10px;
+  transition: border-color 0.3s ease;
+}
+
+.fieldset input[type="number"]:focus {
+  outline: none;
+  border-color: #6a6cff;
+  box-shadow: 0 0 5px rgba(106, 108, 255, 0.3);
+}
+.fieldset label {
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+
+.fieldset input[type="radio"],
+.fieldset input[type="checkbox"] {
+  margin-right: 10px;
+  transform: scale(1.1);
+}
+
+/* ===============================
+   BUTTON
+================================ */
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 10px;
+  border-radius: 14px;
+  border: none;
+  font-size: 15px;
+  font-weight: 600;
+  background: linear-gradient(90deg, #6a6cff, #8b5cf6);
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(106, 108, 255, 0.3);
+}
+
+button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(106, 108, 255, 0.4);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+/* ===============================
+   RESPONSIVE
+================================ */
+@media (max-width: 480px) {
+  body {
+    padding-top: 100px; /* 🔒 MOBILE EXTRA SAFE */
+  }
+
+  .hero-content {
+    margin-top: 20px;
+  }
+}
+/* ============================= */
+/* RESET & GLOBAL */
+/* ============================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", Arial, Helvetica, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(
+    circle at top left,
+    #e6f0ff,
+    #d6e4ff,
+    #e9d8fd,
+    #fde2e4
+  );
+  color: #222;
+}
+
+/* ============================= */
+/* NAVBAR */
+/* ============================= */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25px 60px;
+}
+
+.logo {
+  font-weight: 700;
+  font-size: 18px;
+  margin-right: 100px;
+  white-space: nowrap;
+}
+
+.navbar ul {
+  list-style: none;
+  display: flex;
+  gap: 50px;
+  flex: 1;
+}
+
+.navbar ul li {
+  cursor: pointer;
+  font-size: 14px;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.navbar ul li:hover {
+  color: #6c63ff;
+  transform: translateY(-2px);
+}
+
+/* ============================= */
+/* HERO */
+/* ============================= */
+.hero {
+  min-height: 100vh;
+  padding-top: 120px;        /* ⬅ FIX nabrak browser */
+  padding-bottom: 60px;
+  display: flex;
+  justify-content: center;
+}
+
+.hero-content {
+  width: 100%;
+  max-width: 900px;
+  padding: 20px 30px;
+  text-align: center;
+}
+
+/* ============================= */
+/* JUDUL */
+/* ============================= */
+.subtitle {
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  opacity: 0.7;
+  margin-bottom: 20px;
+}
+
+.hero h1 {
+  font-size: 42px;
+  font-weight: 900;
+  line-height: 1.2;
+  margin-bottom: 18px;
+}
+
+.desc {
+  font-size: 15px;
+  color: #444;
+  margin-bottom: 40px;
+}
+
+/* ============================= */
+/* INPUT BOX – INDEX */
+/* ============================= */
+.input-box {
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 18px;
+  padding: 18px;
+  max-width: 520px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.15);
+}
+
+/* Input & Select */
+.input-box input,
+.input-box select {
+  width: 100%;
+  padding: 14px 16px;
+  font-size: 14px;
+  border-radius: 14px;
+  border: 1px solid #ddd;
+  outline: none;
+  background: #fff;
+  transition: all 0.25s ease;
+}
+
+/* Focus effect */
+.input-box input:focus,
+.input-box select:focus {
+  border-color: #6c63ff;
+  box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.15);
+  transform: scale(1.02);
+}
+
+/* Select arrow */
+.input-box select {
+  appearance: none;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24'%3E%3Cpath fill='%236c63ff' d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  background-size: 14px;
+}
+
+/* ============================= */
+/* BUTTON */
+/* ============================= */
+.input-box button {
+  margin-top: 6px;
+  padding: 15px;
+  border-radius: 16px;
+  border: none;
+  background: linear-gradient(135deg, #6c63ff, #7f78ff);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.input-box button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(108, 99, 255, 0.35);
+}
+
+/* ============================= */
+/* ANIMATIONS & INTERACTIVITY */
+/* ============================= */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.fade-in {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+.slide-in {
+  animation: slideInLeft 0.6s ease-out;
+}
+
+.pulse {
+  animation: pulse 2s infinite;
+}
+
+/* Enhanced buttons */
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(108, 99, 255, 0.3);
+  transition: all 0.3s ease;
+}
+
+.input-box button:active {
+  transform: translateY(0);
+}
+
+/* Loading spinner */
+.spinner {
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #6c63ff;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 1s linear infinite;
+  margin: 20px auto;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Modern fieldset */
+.fieldset {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 20px;
+  padding: 25px;
+  margin-bottom: 25px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(10px);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.fieldset:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* Input enhancements */
+.input-box input,
+.input-box select {
+  transition: all 0.3s ease;
+  border: 2px solid #e0e0e0;
+}
+
+.input-box input:focus,
+.input-box select:focus {
+  border-color: #6c63ff;
+  box-shadow: 0 0 0 4px rgba(108, 99, 255, 0.1);
+  transform: scale(1.02);
+}
+
+/* Navbar hover */
+.navbar ul li:hover {
+  color: #6c63ff;
+  transition: color 0.3s ease;
+}
+
+/* Result enhancements */
+.result-card {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.9));
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.result-title {
+  background: linear-gradient(90deg, #6c63ff, #8b5cf6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* ============================= */
+/* DARK MODE */
+/* ============================= */
+.dark-mode {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  color: #e0e0e0;
+}
+
+.dark-mode .navbar {
+  background: rgba(0, 0, 0, 0.9);
+  color: #fff;
+}
+
+.dark-mode .hero-content h1,
+.dark-mode .hero-content .desc,
+.dark-mode .subtitle {
+  color: #e0e0e0;
+}
+
+.dark-mode .fieldset {
+  background: rgba(255, 255, 255, 0.1);
+  color: #e0e0e0;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.dark-mode .input-box {
+  background: rgba(0, 0, 0, 0.8);
+  color: #e0e0e0;
+}
+
+.dark-mode input,
+.dark-mode select {
+  background: #333;
+  color: #fff;
+  border-color: #555;
+}
+
+.dark-mode input:focus,
+.dark-mode select:focus {
+  border-color: #6c63ff;
+}
+
+.dark-mode .btn-diagnosa {
+  background: #333;
+  color: #fff;
+}
+
+.dark-mode .btn-diagnosa:hover {
+  background: #555;
+}
+
+.dark-mode .fieldset-title {
+  color: #e0e0e0;
+}
+
+.dark-mode #hasilDiagnosa {
+  background: linear-gradient(135deg, #2a2a4e, #3a3a6e);
+  color: #fff;
+}
+
+.dark-mode #daftarGejala li,
+.dark-mode #solusi li,
+.dark-mode #saranList li {
+  color: #e0e0e0;
+}
+
+.dark-mode table,
+.dark-mode th,
+.dark-mode td {
+  border-color: #555;
+  color: #e0e0e0;
+}
+
+.dark-mode table {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* ============================= */
+/* THEME TOGGLE */
+/* ============================= */
+.theme-toggle {
+  background: rgba(108, 99, 255, 0.1);
+  border: 2px solid rgba(108, 99, 255, 0.3);
+  font-size: 18px;
+  cursor: pointer;
+  padding: 8px 12px;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin-left: auto;
+}
+
+.theme-toggle:hover {
+  background: rgba(108, 99, 255, 0.2);
+  border-color: rgba(108, 99, 255, 0.5);
+  transform: rotate(20deg) scale(1.1);
+}
+@media (max-width: 768px) {
+  .hero h1 {
+    font-size: 28px;
+  }
+
+  .result-card {
+    padding: 25px 20px;
+  }
+
+  .fieldset {
+    padding: 20px;
+  }
+}
+
+
+/* ============================= */
+/* RESET & GLOBAL */
+/* ============================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", Arial, Helvetica, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(
+    circle at top left,
+    #e6f0ff,
+    #d6e4ff,
+    #e9d8fd,
+    #fde2e4
+  );
+  color: #222;
+}
+
+/* ============================= */
+/* NAVBAR */
+/* ============================= */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25px 60px;
+}
+
+.logo {
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.navbar ul {
+  list-style: none;
+  display: flex;
+  gap: 30px;
+}
+
+.navbar ul li {
+  cursor: pointer;
+  font-size: 14px;
+}
+
+/* ============================= */
+/* RESULT WRAPPER */
+/* ============================= */
+.result-wrapper {
+  min-height: 100vh;
+  padding-top: 120px;       /* ⬅ aman dari area atas */
+  padding-bottom: 60px;
+  display: flex;
+  justify-content: center;
+}
+
+/* ============================= */
+/* RESULT CARD */
+/* ============================= */
+.result-card {
+  width: 100%;
+  max-width: 700px;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 22px;
+  padding: 35px 40px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+  text-align: center;
+}
+
+/* ============================= */
+/* TITLE */
+/* ============================= */
+.result-title {
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  opacity: 0.6;
+  margin-bottom: 10px;
+}
+
+.result-card h1 {
+  font-size: 34px;
+  font-weight: 900;
+  margin-bottom: 25px;
+}
+
+/* ============================= */
+/* MAIN RESULT */
+/* ============================= */
+.result-main {
+  margin-bottom: 30px;
+}
+
+.result-main h2 {
+  font-size: 28px;
+  font-weight: 800;
+  color: #6c63ff;
+  margin-bottom: 8px;
+}
+
+.result-main p {
+  font-size: 15px;
+  color: #444;
+}
+
+/* ============================= */
+/* RESULT DETAIL */
+/* ============================= */
+.result-detail {
+  background: #f7f8ff;
+  border-radius: 16px;
+  padding: 22px;
+  text-align: left;
+  margin-bottom: 30px;
+}
+
+.result-detail h3 {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.result-detail ul {
+  list-style: none;
+}
+
+.result-detail ul li {
+  font-size: 14px;
+  padding: 6px 0;
+  color: #333;
+}
+
+/* ============================= */
+/* BUTTON GROUP */
+/* ============================= */
+.result-actions {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+/* BUTTON */
+.result-actions a,
+.result-actions button {
+  padding: 14px 26px;
+  border-radius: 16px;
+  font-size: 14px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+/* PRIMARY */
+.btn-primary {
+  background: linear-gradient(135deg, #6c63ff, #7f78ff);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(108, 99, 255, 0.35);
+}
+
+/* SECONDARY */
+.btn-secondary {
+  background: #fff;
+  color: #6c63ff;
+  border: 1px solid #ddd;
+}
+
+.btn-secondary:hover {
+  background: #f0f2ff;
+}
+
+/* ============================= */
+/* RESPONSIVE */
+/* ============================= */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 18px 24px;
+  }
+
+  .result-wrapper {
+    padding-top: 90px;
+  }
+
+  .result-card {
+    padding: 25px 22px;
+  }
+
+  .result-card h1 {
+    font-size: 26px;
+  }
+
+  .result-main h2 {
+    font-size: 22px;
+  }
+}
+
+
+/* ============================= */
+/* HALAMAN HASIL DIAGNOSA */
+/* ============================= */
+
+/* Judul hasil */
+.hero-content h1 {
+  font-size: 34px;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+/* Deskripsi */
+.hero-content .desc {
+  font-size: 15px;
+  color: #555;
+  margin-bottom: 35px;
+}
+
+/* Card hasil */
+.fieldset {
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 20px;
+  padding: 26px;
+  margin-bottom: 26px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+  transition: 0.3s ease;
+}
+
+.fieldset:hover {
+  transform: translateY(-2px);
+}
+
+/* Judul card */
+.fieldset-title {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 14px;
+  color: #111;
+}
+
+/* List gejala & solusi */
+#daftarGejala,
+#solusi,
+#saranList {
+  padding-left: 20px;
+}
+
+#daftarGejala li,
+#solusi li,
+#saranList li {
+  font-size: 14px;
+  margin-bottom: 8px;
+  line-height: 1.6;
+  color: #333;
+}
+
+/* Hasil diagnosa utama */
+#hasilDiagnosa {
+  font-size: 18px;
+  font-weight: 700;
+  color: #000;
+  padding: 14px 18px;
+  background: linear-gradient(135deg, #eef2ff, #f3e8ff);
+  border-radius: 14px;
+  text-align: center;
+}
+
+/* Tombol kembali */
+.btn-diagnosa {
+  display: inline-block;
+  margin: 35px auto 0;
+  padding: 14px 36px;
+  background: #000;
+  color: #fff;
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+
+.btn-diagnosa:hover {
+  background: #222;
+  transform: translateY(-2px);
+}
+
+/* RESPONSIVE HASIL */
+@media (max-width: 768px) {
+  .hero-content h1 {
+    font-size: 26px;
+  }
+
+  #hasilDiagnosa {
+    font-size: 16px;
+  }
+
+  .fieldset {
+    padding: 20px;
+  }
+}
